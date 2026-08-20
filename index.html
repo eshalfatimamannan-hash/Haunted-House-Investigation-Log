@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paranormal Investigation Log Database</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1> Haunted House Investigation Log</h1>
+            <p>Record and analyze paranormal activities</p>
+        </header>
+
+        <nav class="tab-navigation">
+            <button class="tab-btn active" onclick="showTab('log-event', this)">Log Event</button>
+            <button class="tab-btn" onclick="showTab('view-events', this)">View Events</button>
+            <button class="tab-btn" onclick="showTab('analysis', this)">Analysis</button>
+        </nav>
+
+        <!-- Log Event Tab -->
+        <div id="log-event" class="tab-content active">
+            <h2>Log New Paranormal Event</h2>
+            <form id="event-form">
+                <div class="form-group">
+                    <label for="date">Date:</label>
+                    <input type="date" id="date" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="time">Time:</label>
+                    <input type="time" id="time" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="location">Location in House:</label>
+                    <select id="location" required>
+                        <option value="">Select Location</option>
+                        <option value="Living Room">Living Room</option>
+                        <option value="Kitchen">Kitchen</option>
+                        <option value="Bedroom 1">Bedroom 1</option>
+                        <option value="Bedroom 2">Bedroom 2</option>
+                        <option value="Bathroom">Bathroom</option>
+                        <option value="Basement">Basement</option>
+                        <option value="Attic">Attic</option>
+                        <option value="Hallway">Hallway</option>
+                        <option value="Staircase">Staircase</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="witness">Witness Name:</label>
+                    <input type="text" id="witness" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="category">Event Category:</label>
+                    <select id="category" required>
+                        <option value="">Select Category</option>
+                        <option value="Apparition">Apparition/Ghost Sighting</option>
+                        <option value="Sound">Unexplained Sounds</option>
+                        <option value="Movement">Object Movement</option>
+                        <option value="Temperature">Temperature Change</option>
+                        <option value="Electronic">Electronic Disturbance</option>
+                        <option value="Touch">Physical Contact</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="intensity">Scariness Rating (1-10):</label>
+                    <input type="range" id="intensity" min="1" max="10" value="5">
+                    <span id="intensity-value">5</span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="description">Description:</label>
+                    <textarea id="description" rows="4" required placeholder="Describe the paranormal event in detail..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="explanation">Possible Explanation:</label>
+                    <select id="explanation">
+                        <option value="Unknown">Unknown</option>
+                        <option value="Natural">Natural Phenomenon</option>
+                        <option value="Mechanical">Mechanical Issue</option>
+                        <option value="Human">Human Activity</option>
+                        <option value="Paranormal">Genuinely Paranormal</option>
+                    </select>
+                </div>
+                
+                <button type="submit">Log Event</button>
+            </form>
+        </div>
+
+        <!-- View Events Tab -->
+        <div id="view-events" class="tab-content">
+            <h2>Recorded Events</h2>
+            <div class="filters">
+                <select id="filter-location">
+                    <option value="">All Locations</option>
+                </select>
+                <select id="filter-category">
+                    <option value="">All Categories</option>
+                </select>
+                <input type="text" id="search-witness" placeholder="Search by witness...">
+            </div>
+            <div id="events-list"></div>
+        </div>
+
+        <!-- Analysis Tab -->
+        <div id="analysis" class="tab-content">
+            <h2>Investigation Analysis</h2>
+            <div class="analysis-grid">
+                <div class="analysis-card">
+                    <h3>Most Haunted Location</h3>
+                    <div id="most-haunted-location">No data available</div>
+                </div>
+                <div class="analysis-card">
+                    <h3>Most Common Event Type</h3>
+                    <div id="most-common-event">No data available</div>
+                </div>
+                <div class="analysis-card">
+                    <h3>Average Scariness Rating</h3>
+                    <div id="average-scariness">No data available</div>
+                </div>
+                <div class="analysis-card">
+                    <h3>Total Events Logged</h3>
+                    <div id="total-events">0</div>
+                </div>
+            </div>
+            
+            <div class="charts-section">
+                <h3>Event Distribution by Location</h3>
+                <div id="location-chart"></div>
+                
+                <h3>Recent Activity Timeline</h3>
+                <div id="timeline"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
